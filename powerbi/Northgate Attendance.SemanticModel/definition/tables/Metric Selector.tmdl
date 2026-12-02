@@ -1,0 +1,35 @@
+/// Disconnected table that drives the metric slicer on the Overview page.
+table 'Metric Selector'
+	lineageTag: cef36fee-7f45-5829-9aed-63388ee87a51
+
+	column Metric
+		dataType: string
+		lineageTag: f3c90a6b-88dd-57e6-aec2-6471e130c959
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Metric]
+		sortByColumn: Order
+
+		annotation SummarizationSetBy = Automatic
+
+	column Order
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: fcea22fd-7137-5ffd-b7be-588687f03964
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Order]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Metric Selector' = calculated
+		mode: import
+		source =
+				DATATABLE (
+				    "Metric", STRING,
+				    "Order", INTEGER,
+				    { { "Attendance rate", 1 }, { "Chronic absence rate", 2 } }
+				)
+
+	annotation PBI_ResultType = Table

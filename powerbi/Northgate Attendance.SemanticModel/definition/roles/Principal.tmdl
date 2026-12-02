@@ -1,0 +1,7 @@
+/// Principals see students in every school they lead.
+role Principal
+	modelPermission: read
+
+	tablePermission School = [school_id] IN SELECTCOLUMNS ( FILTER ( StaffSchool, StaffSchool[upn] = USERPRINCIPALNAME () ), "SchoolID", StaffSchool[school_id] )
+
+	annotation PBI_Id = 674bbe0da6ce5e9bbedfd697e95c2682

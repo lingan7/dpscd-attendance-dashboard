@@ -1,0 +1,24 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["DataFolder", "School", "Student", "Teacher", "TeacherRoster", "Section", "Roster", "Attendance", "Month", "StaffSchool"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table School
+ref table Student
+ref table Teacher
+ref table TeacherRoster
+ref table Section
+ref table Roster
+ref table Attendance
+ref table Month
+ref table StaffSchool
+ref table 'Metric Selector'

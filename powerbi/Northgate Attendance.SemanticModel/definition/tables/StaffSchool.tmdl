@@ -1,0 +1,39 @@
+/// Which schools each principal leads. A principal can lead more than one school.
+table StaffSchool
+	lineageTag: f390b20c-ac69-5e27-8f53-947b09ed91ed
+
+	column upn
+		dataType: string
+		lineageTag: 34ac12d9-7e96-5e21-9817-de07f1a80db7
+		summarizeBy: none
+		sourceColumn: upn
+
+		annotation SummarizationSetBy = Automatic
+
+	column school_id
+		dataType: string
+		lineageTag: a3f7fbd6-3c62-5a1e-bc79-7262c9deff8b
+		summarizeBy: none
+		sourceColumn: school_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column assignment
+		dataType: string
+		lineageTag: 61a6104e-881c-5e0f-be5d-2c7a907f3987
+		summarizeBy: none
+		sourceColumn: assignment
+
+		annotation SummarizationSetBy = Automatic
+
+	partition StaffSchool = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "staff_schools.csv"), [Delimiter = ",", Columns = 3, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"upn", type text}, {"school_id", type text}, {"assignment", type text}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

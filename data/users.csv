@@ -1,0 +1,9 @@
+upn,display_name,role,school_id,teacher_id,description
+joseph.phillips@northgate.example,Joseph Phillips,Teacher,104,T4282,Math 7 teacher at Juniper Middle School
+anthony.cook@northgate.example,Anthony Cook,Teacher,231,T4951,English 10 teacher at Harbor View High School
+peyton.wilson@northgate.example,Peyton Wilson,Teacher,117,T4127,Music teacher based at Kestrel Middle School who also teaches two sections at Juniper
+nora.ellis@northgate.example,Nora Ellis,Teacher,104,T4422,"Science 8 teacher at Juniper Middle School, on leave since January"
+leah.simmons@northgate.example,Leah Simmons,Teacher,104,T7001,Long-term substitute who took over Nora Ellis's sections in January
+gregory.okafor@northgate.example,Gregory Okafor,Principal,117,,Principal of Kestrel Middle School and interim principal of Juniper Middle School
+yvonne.castillo@northgate.example,Yvonne Castillo,Principal,231,,Principal of Harbor View High School
+priya.raman@northgate.example,Priya Raman,District Analyst,,,Analyst in the central data office

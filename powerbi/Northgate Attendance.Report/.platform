@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Northgate Attendance"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "d9df7857-4915-56fb-a2c9-76b8e988d72a"
+  }
+}

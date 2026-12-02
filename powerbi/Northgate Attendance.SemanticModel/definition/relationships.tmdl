@@ -1,0 +1,32 @@
+relationship a123c147-c57e-5c3b-82a9-4f7c2507fd9b
+	fromColumn: Student.school_id
+	toColumn: School.school_id
+
+relationship 09cabda5-40cd-5d8e-b0ce-c5da889341ca
+	fromColumn: Attendance.enrollment_id
+	toColumn: Student.enrollment_id
+
+relationship cfaa7147-2316-5e36-b669-6c96621a8ddf
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Attendance.month_start
+	toColumn: Month.month_start
+
+relationship f6988f3d-17f9-5d01-bb6c-49eeb6f9fc00
+	fromColumn: TeacherRoster.teacher_id
+	toColumn: Teacher.teacher_id
+
+relationship 62a46cfc-2976-581d-9730-42f41ce0c5ff
+	crossFilteringBehavior: bothDirections
+	securityFilteringBehavior: bothDirections
+	fromColumn: TeacherRoster.section_id
+	toColumn: Section.section_id
+
+relationship 8c0c854e-3388-5bc7-a1d7-17b770590f1a
+	fromColumn: Roster.section_id
+	toColumn: Section.section_id
+
+relationship 660f6f3f-8503-5916-9378-d239da7ce525
+	crossFilteringBehavior: bothDirections
+	securityFilteringBehavior: bothDirections
+	fromColumn: Roster.enrollment_id
+	toColumn: Student.enrollment_id

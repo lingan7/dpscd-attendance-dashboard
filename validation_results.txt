@@ -1,0 +1,35 @@
+
+TEST 1: JUNIPER ATTENDANCE RATE
+---------------------------------------------
+Days enrolled: 90239
+Days present: 80915
+Before: 87.92%
+After:  89.67%
+
+TEST 2: DISTRICT STUDENT COUNT
+---------------------------------------------
+Before: 1632
+After:  1585
+
+TEST 3: ROW-LEVEL SECURITY
+-----------------------------------------------------------------
+Joseph Phillips      Expected:  158 Actual:  158 PASS
+Anthony Cook         Expected:  142 Actual:  142 PASS
+Peyton Wilson        Expected:  209 Actual:  209 PASS
+Nora Ellis           Expected:    0 Actual:    0 PASS
+Leah Simmons         Expected:  154 Actual:  154 PASS
+Gregory Okafor       Expected:  989 Actual:  989 PASS
+Yvonne Castillo      Expected:  596 Actual:  596 PASS
+Priya Raman          Expected: 1585 Actual: 1585 PASS
+
+Access tests passed: 8/8
+
+TEST 4: CHRONIC ABSENCE
+---------------------------------------------
+Before: 761
+After:  730
+Old rate: 46.63%
+New rate: 46.06%
+
+CSV validation complete.
+Power BI runtime validation is still required.

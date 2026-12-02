@@ -1,0 +1,229 @@
+{
+  "config": "{\"version\": \"5.59\", \"themeCollection\": {\"customTheme\": {\"name\": \"Northgate_Neutral.json\", \"version\": \"5.59\", \"type\": 1}}, \"activeSectionIndex\": 0, \"defaultDrillFilterOtherVisuals\": true, \"settings\": {}}",
+  "layoutOptimization": 0,
+  "resourcePackages": [
+    {
+      "resourcePackage": {
+        "name": "RegisteredResources",
+        "type": 1,
+        "disabled": false,
+        "items": [
+          {
+            "type": 202,
+            "path": "Northgate_Neutral.json",
+            "name": "Northgate_Neutral.json"
+          }
+        ]
+      }
+    }
+  ],
+  "sections": [
+    {
+      "name": "ReportSection12cc87a0",
+      "displayName": "Overview",
+      "ordinal": 0,
+      "displayOption": 1,
+      "width": 1280,
+      "height": 720,
+      "filters": "[]",
+      "config": "{}",
+      "visualContainers": [
+        {
+          "x": 24,
+          "y": 16,
+          "z": 1000,
+          "width": 1232,
+          "height": 56,
+          "config": "{\"name\": \"ovTitle\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 24, \"y\": 16, \"z\": 1000, \"width\": 1232, \"height\": 56, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"general\": [{\"properties\": {\"altText\": {\"expr\": {\"Literal\": {\"Value\": \"'Page title: Attendance overview for the 2025-26 school year.'\"}}}}}]}, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Attendance overview, 2025-26\", \"textStyle\": {\"fontWeight\": \"bold\", \"fontSize\": \"20pt\", \"color\": \"#252423\"}}]}, {\"textRuns\": [{\"value\": \"Three Hub pilot schools. Choose a metric, then select a school bar and drill through for detail.\", \"textStyle\": {\"fontSize\": \"11pt\", \"color\": \"#605E5C\"}}]}]}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 24,
+          "y": 88,
+          "z": 2000,
+          "width": 296,
+          "height": 64,
+          "config": "{\"name\": \"ovSchool\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 24, \"y\": 88, \"z\": 2000, \"width\": 296, \"height\": 64, \"tabOrder\": 2000}}], \"singleVisual\": {\"visualType\": \"slicer\", \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"general\": [{\"properties\": {\"altText\": {\"expr\": {\"Literal\": {\"Value\": \"'Slicer to filter the page by school.'\"}}}}}], \"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'School'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#252423'\"}}}}}}}]}, \"projections\": {\"Values\": [{\"queryRef\": \"School.school_name\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"s0\", \"Entity\": \"School\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"s0\"}}, \"Property\": \"school_name\"}, \"Name\": \"School.school_name\"}]}, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 336,
+          "y": 88,
+          "z": 3000,
+          "width": 296,
+          "height": 64,
+          "config": "{\"name\": \"ovGrade\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 336, \"y\": 88, \"z\": 3000, \"width\": 296, \"height\": 64, \"tabOrder\": 3000}}], \"singleVisual\": {\"visualType\": \"slicer\", \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"general\": [{\"properties\": {\"altText\": {\"expr\": {\"Literal\": {\"Value\": \"'Slicer to filter the page by grade.'\"}}}}}], \"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Grade'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#252423'\"}}}}}}}]}, \"projections\": {\"Values\": [{\"queryRef\": \"Student.grade\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"s0\", \"Entity\": \"Student\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"s0\"}}, \"Property\": \"grade\"}, \"Name\": \"Student.grade\"}]}, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 648,
+          "y": 88,
+          "z": 4000,
+          "width": 296,
+          "height": 64,
+          "config": "{\"name\": \"ovMonth\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 648, \"y\": 88, \"z\": 4000, \"width\": 296, \"height\": 64, \"tabOrder\": 4000}}], \"singleVisual\": {\"visualType\": \"slicer\", \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"general\": [{\"properties\": {\"altText\": {\"expr\": {\"Literal\": {\"Value\": \"'Slicer to filter the page by month.'\"}}}}}], \"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Month'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#252423'\"}}}}}}}]}, \"projections\": {\"Values\": [{\"queryRef\": \"Month.month_short\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m0\", \"Entity\": \"Month\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m0\"}}, \"Property\": \"month_short\"}, \"Name\": \"Month.month_short\"}]}, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 960,
+          "y": 88,
+          "z": 5000,
+          "width": 296,
+          "height": 64,
+          "config": "{\"name\": \"ovMetric\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 960, \"y\": 88, \"z\": 5000, \"width\": 296, \"height\": 64, \"tabOrder\": 5000}}], \"singleVisual\": {\"visualType\": \"slicer\", \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"general\": [{\"properties\": {\"altText\": {\"expr\": {\"Literal\": {\"Value\": \"'Slicer that chooses the metric shown in the trend line and the school bar chart.'\"}}}}}], \"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Metric'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#252423'\"}}}}}}}]}, \"projections\": {\"Values\": [{\"queryRef\": \"Metric Selector.Metric\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m0\", \"Entity\": \"Metric Selector\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m0\"}}, \"Property\": \"Metric\"}, \"Name\": \"Metric Selector.Metric\"}]}, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}], \"selection\": [{\"properties\": {\"singleSelect\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 24,
+          "y": 168,
+          "z": 6000,
+          "width": 400,
+          "height": 112,
+          "config": "{\"name\": \"ovCardRate\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 24, \"y\": 168, \"z\": 6000, \"width\": 400, \"height\": 112, \"tabOrder\": 6000}}], \"singleVisual\": {\"visualType\": \"card\", \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"general\": [{\"properties\": {\"altText\": {\"expr\": {\"Literal\": {\"Value\": \"'Card: attendance rate, total days present divided by total days enrolled.'\"}}}}}], \"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Attendance rate'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#252423'\"}}}}}}}]}, \"projections\": {\"Values\": [{\"queryRef\": \"Attendance.Attendance Rate\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"a0\", \"Entity\": \"Attendance\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a0\"}}, \"Property\": \"Attendance Rate\"}, \"Name\": \"Attendance.Attendance Rate\"}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 440,
+          "y": 168,
+          "z": 7000,
+          "width": 400,
+          "height": 112,
+          "config": "{\"name\": \"ovCardChronic\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 440, \"y\": 168, \"z\": 7000, \"width\": 400, \"height\": 112, \"tabOrder\": 7000}}], \"singleVisual\": {\"visualType\": \"card\", \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"general\": [{\"properties\": {\"altText\": {\"expr\": {\"Literal\": {\"Value\": \"'Card: share of students who missed 10% or more of their enrolled days.'\"}}}}}], \"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Chronic absence rate'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#252423'\"}}}}}}}]}, \"projections\": {\"Values\": [{\"queryRef\": \"Attendance.Chronic Absence Rate\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"a0\", \"Entity\": \"Attendance\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a0\"}}, \"Property\": \"Chronic Absence Rate\"}, \"Name\": \"Attendance.Chronic Absence Rate\"}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 856,
+          "y": 168,
+          "z": 8000,
+          "width": 400,
+          "height": 112,
+          "config": "{\"name\": \"ovCardStudents\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 856, \"y\": 168, \"z\": 8000, \"width\": 400, \"height\": 112, \"tabOrder\": 8000}}], \"singleVisual\": {\"visualType\": \"card\", \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"general\": [{\"properties\": {\"altText\": {\"expr\": {\"Literal\": {\"Value\": \"'Card: number of students in the current view.'\"}}}}}], \"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Students'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#252423'\"}}}}}}}]}, \"projections\": {\"Values\": [{\"queryRef\": \"Student.Students\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"s0\", \"Entity\": \"Student\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"s0\"}}, \"Property\": \"Students\"}, \"Name\": \"Student.Students\"}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 24,
+          "y": 296,
+          "z": 9000,
+          "width": 712,
+          "height": 400,
+          "config": "{\"name\": \"ovTrend\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 24, \"y\": 296, \"z\": 9000, \"width\": 712, \"height\": 400, \"tabOrder\": 9000}}], \"singleVisual\": {\"visualType\": \"lineChart\", \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"general\": [{\"properties\": {\"altText\": {\"expr\": {\"Literal\": {\"Value\": \"'Line chart of the selected metric for each month from September to June.'\"}}}}}], \"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Selected metric by month'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#252423'\"}}}}}}}]}, \"projections\": {\"Category\": [{\"queryRef\": \"Month.month_short\"}], \"Y\": [{\"queryRef\": \"Attendance.Selected Metric\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m0\", \"Entity\": \"Month\", \"Type\": 0}, {\"Name\": \"a1\", \"Entity\": \"Attendance\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m0\"}}, \"Property\": \"month_short\"}, \"Name\": \"Month.month_short\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a1\"}}, \"Property\": \"Selected Metric\"}, \"Name\": \"Attendance.Selected Metric\"}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 752,
+          "y": 296,
+          "z": 10000,
+          "width": 504,
+          "height": 400,
+          "config": "{\"name\": \"ovBySchool\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 752, \"y\": 296, \"z\": 10000, \"width\": 504, \"height\": 400, \"tabOrder\": 10000}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"general\": [{\"properties\": {\"altText\": {\"expr\": {\"Literal\": {\"Value\": \"'Bar chart of the selected metric for each school. Right-click a bar to drill through to School detail or Student list.'\"}}}}}], \"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Selected metric by school'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#252423'\"}}}}}}}]}, \"projections\": {\"Category\": [{\"queryRef\": \"School.school_name\"}], \"Y\": [{\"queryRef\": \"Attendance.Selected Metric\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"s0\", \"Entity\": \"School\", \"Type\": 0}, {\"Name\": \"a1\", \"Entity\": \"Attendance\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"s0\"}}, \"Property\": \"school_name\"}, \"Name\": \"School.school_name\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a1\"}}, \"Property\": \"Selected Metric\"}, \"Name\": \"Attendance.Selected Metric\"}]}}}",
+          "filters": "[]"
+        }
+      ]
+    },
+    {
+      "name": "ReportSection891acddb",
+      "displayName": "School detail",
+      "ordinal": 1,
+      "displayOption": 1,
+      "width": 1280,
+      "height": 720,
+      "filters": "[{\"name\": \"Drillthroughcdb93a27094a5c1e\", \"expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Entity\": \"School\"}}, \"Property\": \"school_name\"}}, \"type\": \"Categorical\", \"howCreated\": 5, \"isHiddenInViewMode\": false}]",
+      "config": "{\"pageBinding\": {\"name\": \"Binding50123adca9ff\", \"type\": \"Drillthrough\", \"referenceScope\": \"Default\", \"parameters\": [{\"name\": \"School\", \"boundFilter\": \"Drillthroughcdb93a27094a5c1e\", \"fieldExpr\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Entity\": \"School\"}}, \"Property\": \"school_name\"}}}]}}",
+      "visualContainers": [
+        {
+          "x": 24,
+          "y": 16,
+          "z": 1000,
+          "width": 1232,
+          "height": 56,
+          "config": "{\"name\": \"sdTitle\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 24, \"y\": 16, \"z\": 1000, \"width\": 1232, \"height\": 56, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"general\": [{\"properties\": {\"altText\": {\"expr\": {\"Literal\": {\"Value\": \"'Page title: School detail, attendance rate by grade and month.'\"}}}}}]}, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"School detail\", \"textStyle\": {\"fontWeight\": \"bold\", \"fontSize\": \"20pt\", \"color\": \"#252423\"}}]}, {\"textRuns\": [{\"value\": \"Attendance rate by grade and month for the school you drilled through on. Lighter cells are higher.\", \"textStyle\": {\"fontSize\": \"11pt\", \"color\": \"#605E5C\"}}]}]}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 24,
+          "y": 88,
+          "z": 2000,
+          "width": 400,
+          "height": 104,
+          "config": "{\"name\": \"sdCardRate\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 24, \"y\": 88, \"z\": 2000, \"width\": 400, \"height\": 104, \"tabOrder\": 2000}}], \"singleVisual\": {\"visualType\": \"card\", \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"general\": [{\"properties\": {\"altText\": {\"expr\": {\"Literal\": {\"Value\": \"'Card: attendance rate for this school.'\"}}}}}], \"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Attendance rate'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#252423'\"}}}}}}}]}, \"projections\": {\"Values\": [{\"queryRef\": \"Attendance.Attendance Rate\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"a0\", \"Entity\": \"Attendance\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a0\"}}, \"Property\": \"Attendance Rate\"}, \"Name\": \"Attendance.Attendance Rate\"}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 440,
+          "y": 88,
+          "z": 3000,
+          "width": 400,
+          "height": 104,
+          "config": "{\"name\": \"sdCardChronic\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 440, \"y\": 88, \"z\": 3000, \"width\": 400, \"height\": 104, \"tabOrder\": 3000}}], \"singleVisual\": {\"visualType\": \"card\", \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"general\": [{\"properties\": {\"altText\": {\"expr\": {\"Literal\": {\"Value\": \"'Card: chronic absence rate for this school.'\"}}}}}], \"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Chronic absence rate'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#252423'\"}}}}}}}]}, \"projections\": {\"Values\": [{\"queryRef\": \"Attendance.Chronic Absence Rate\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"a0\", \"Entity\": \"Attendance\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a0\"}}, \"Property\": \"Chronic Absence Rate\"}, \"Name\": \"Attendance.Chronic Absence Rate\"}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 856,
+          "y": 88,
+          "z": 4000,
+          "width": 400,
+          "height": 104,
+          "config": "{\"name\": \"sdCardStudents\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 856, \"y\": 88, \"z\": 4000, \"width\": 400, \"height\": 104, \"tabOrder\": 4000}}], \"singleVisual\": {\"visualType\": \"card\", \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"general\": [{\"properties\": {\"altText\": {\"expr\": {\"Literal\": {\"Value\": \"'Card: number of students at this school.'\"}}}}}], \"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Students'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#252423'\"}}}}}}}]}, \"projections\": {\"Values\": [{\"queryRef\": \"Student.Students\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"s0\", \"Entity\": \"Student\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"s0\"}}, \"Property\": \"Students\"}, \"Name\": \"Student.Students\"}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 24,
+          "y": 208,
+          "z": 5000,
+          "width": 1232,
+          "height": 488,
+          "config": "{\"name\": \"sdMatrix\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 24, \"y\": 208, \"z\": 5000, \"width\": 1232, \"height\": 488, \"tabOrder\": 5000}}], \"singleVisual\": {\"visualType\": \"pivotTable\", \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"general\": [{\"properties\": {\"altText\": {\"expr\": {\"Literal\": {\"Value\": \"'Matrix of attendance rate with one row per grade and one column per month. Cells with lower attendance have a rose background.'\"}}}}}], \"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Attendance rate by grade and month'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#252423'\"}}}}}}}]}, \"projections\": {\"Rows\": [{\"queryRef\": \"Student.grade\", \"active\": true}], \"Columns\": [{\"queryRef\": \"Month.month_short\"}], \"Values\": [{\"queryRef\": \"Attendance.Attendance Rate\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"s0\", \"Entity\": \"Student\", \"Type\": 0}, {\"Name\": \"m1\", \"Entity\": \"Month\", \"Type\": 0}, {\"Name\": \"a2\", \"Entity\": \"Attendance\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"s0\"}}, \"Property\": \"grade\"}, \"Name\": \"Student.grade\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m1\"}}, \"Property\": \"month_short\"}, \"Name\": \"Month.month_short\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a2\"}}, \"Property\": \"Attendance Rate\"}, \"Name\": \"Attendance.Attendance Rate\"}]}, \"objects\": {\"values\": [{\"properties\": {\"backColor\": {\"solid\": {\"color\": {\"expr\": {\"FillRule\": {\"Input\": {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Entity\": \"Attendance\"}}, \"Property\": \"Attendance Rate\"}}, \"FillRule\": {\"linearGradient2\": {\"min\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#F2C9C4'\"}}}}, \"max\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#FFFFFF'\"}}}}, \"nullColoringStrategy\": {\"strategy\": {\"expr\": {\"Literal\": {\"Value\": \"'asZero'\"}}}}}}}}}}}}, \"selector\": {\"data\": [{\"dataViewWildcard\": {\"matchingOption\": 1}}], \"metadata\": \"Attendance.Attendance Rate\"}}]}}}",
+          "filters": "[]"
+        }
+      ]
+    },
+    {
+      "name": "ReportSection928e8681",
+      "displayName": "Student list",
+      "ordinal": 2,
+      "displayOption": 1,
+      "width": 1280,
+      "height": 720,
+      "filters": "[{\"name\": \"Drillthrough69d7dbc140555e6d\", \"expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Entity\": \"School\"}}, \"Property\": \"school_name\"}}, \"type\": \"Categorical\", \"howCreated\": 5, \"isHiddenInViewMode\": false}]",
+      "config": "{\"pageBinding\": {\"name\": \"Binding1bd2aa12b130\", \"type\": \"Drillthrough\", \"referenceScope\": \"Default\", \"parameters\": [{\"name\": \"School\", \"boundFilter\": \"Drillthrough69d7dbc140555e6d\", \"fieldExpr\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Entity\": \"School\"}}, \"Property\": \"school_name\"}}}]}}",
+      "visualContainers": [
+        {
+          "x": 24,
+          "y": 16,
+          "z": 1000,
+          "width": 1232,
+          "height": 56,
+          "config": "{\"name\": \"slTitle\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 24, \"y\": 16, \"z\": 1000, \"width\": 1232, \"height\": 56, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"general\": [{\"properties\": {\"altText\": {\"expr\": {\"Literal\": {\"Value\": \"'Page title: Student list. The rows depend on the viewer''s access role.'\"}}}}}]}, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Student list\", \"textStyle\": {\"fontWeight\": \"bold\", \"fontSize\": \"20pt\", \"color\": \"#252423\"}}]}, {\"textRuns\": [{\"value\": \"Every student this report shows you for the school you drilled through on. Your access role decides which students appear.\", \"textStyle\": {\"fontSize\": \"11pt\", \"color\": \"#605E5C\"}}]}]}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 24,
+          "y": 88,
+          "z": 2000,
+          "width": 296,
+          "height": 104,
+          "config": "{\"name\": \"slCardStudents\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 24, \"y\": 88, \"z\": 2000, \"width\": 296, \"height\": 104, \"tabOrder\": 2000}}], \"singleVisual\": {\"visualType\": \"card\", \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"general\": [{\"properties\": {\"altText\": {\"expr\": {\"Literal\": {\"Value\": \"'Card: number of students the viewer''s role can see.'\"}}}}}], \"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Students you can see'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#252423'\"}}}}}}}]}, \"projections\": {\"Values\": [{\"queryRef\": \"Student.Students\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"s0\", \"Entity\": \"Student\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"s0\"}}, \"Property\": \"Students\"}, \"Name\": \"Student.Students\"}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 336,
+          "y": 88,
+          "z": 3000,
+          "width": 296,
+          "height": 104,
+          "config": "{\"name\": \"slCardRate\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 336, \"y\": 88, \"z\": 3000, \"width\": 296, \"height\": 104, \"tabOrder\": 3000}}], \"singleVisual\": {\"visualType\": \"card\", \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"general\": [{\"properties\": {\"altText\": {\"expr\": {\"Literal\": {\"Value\": \"'Card: attendance rate for the students listed.'\"}}}}}], \"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Attendance rate'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#252423'\"}}}}}}}]}, \"projections\": {\"Values\": [{\"queryRef\": \"Attendance.Attendance Rate\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"a0\", \"Entity\": \"Attendance\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a0\"}}, \"Property\": \"Attendance Rate\"}, \"Name\": \"Attendance.Attendance Rate\"}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 24,
+          "y": 208,
+          "z": 4000,
+          "width": 1232,
+          "height": 488,
+          "config": "{\"name\": \"slTable\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 24, \"y\": 208, \"z\": 4000, \"width\": 1232, \"height\": 488, \"tabOrder\": 4000}}], \"singleVisual\": {\"visualType\": \"tableEx\", \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"general\": [{\"properties\": {\"altText\": {\"expr\": {\"Literal\": {\"Value\": \"'Table of students with student ID, grade, school, days enrolled, days present, and attendance rate. Lower attendance rates have a rose background.'\"}}}}}], \"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Students'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#252423'\"}}}}}}}]}, \"projections\": {\"Values\": [{\"queryRef\": \"Student.student_id\"}, {\"queryRef\": \"Student.last_name\"}, {\"queryRef\": \"Student.first_name\"}, {\"queryRef\": \"Student.grade\"}, {\"queryRef\": \"School.school_name\"}, {\"queryRef\": \"Attendance.Days Enrolled\"}, {\"queryRef\": \"Attendance.Days Present\"}, {\"queryRef\": \"Attendance.Attendance Rate\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"s0\", \"Entity\": \"Student\", \"Type\": 0}, {\"Name\": \"s1\", \"Entity\": \"School\", \"Type\": 0}, {\"Name\": \"a2\", \"Entity\": \"Attendance\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"s0\"}}, \"Property\": \"student_id\"}, \"Name\": \"Student.student_id\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"s0\"}}, \"Property\": \"last_name\"}, \"Name\": \"Student.last_name\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"s0\"}}, \"Property\": \"first_name\"}, \"Name\": \"Student.first_name\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"s0\"}}, \"Property\": \"grade\"}, \"Name\": \"Student.grade\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"s1\"}}, \"Property\": \"school_name\"}, \"Name\": \"School.school_name\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a2\"}}, \"Property\": \"Days Enrolled\"}, \"Name\": \"Attendance.Days Enrolled\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a2\"}}, \"Property\": \"Days Present\"}, \"Name\": \"Attendance.Days Present\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a2\"}}, \"Property\": \"Attendance Rate\"}, \"Name\": \"Attendance.Attendance Rate\"}]}, \"objects\": {\"values\": [{\"properties\": {\"backColor\": {\"solid\": {\"color\": {\"expr\": {\"FillRule\": {\"Input\": {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Entity\": \"Attendance\"}}, \"Property\": \"Attendance Rate\"}}, \"FillRule\": {\"linearGradient2\": {\"min\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#F2C9C4'\"}}}}, \"max\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#FFFFFF'\"}}}}, \"nullColoringStrategy\": {\"strategy\": {\"expr\": {\"Literal\": {\"Value\": \"'asZero'\"}}}}}}}}}}}}, \"selector\": {\"data\": [{\"dataViewWildcard\": {\"matchingOption\": 1}}], \"metadata\": \"Attendance.Attendance Rate\"}}]}}}",
+          "filters": "[]"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+/// One row per school.
+table School
+	lineageTag: b35b196a-eb1f-5070-bef4-5c1f6fcf534a
+
+	column school_id
+		dataType: string
+		isKey
+		lineageTag: 27833812-63cd-5204-82a4-a654574c6b1a
+		summarizeBy: none
+		sourceColumn: school_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column school_name
+		dataType: string
+		lineageTag: d3f8a215-f0e6-59d7-98f3-db753a8027ad
+		summarizeBy: none
+		sourceColumn: school_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column school_level
+		dataType: string
+		lineageTag: 52f87bbc-3ce6-547b-8418-86901851ec3e
+		summarizeBy: none
+		sourceColumn: school_level
+
+		annotation SummarizationSetBy = Automatic
+
+	column grade_low
+		dataType: int64
+		formatString: 0
+		lineageTag: 48c0d130-1fa4-5a43-b316-5c1cd19d8c21
+		summarizeBy: none
+		sourceColumn: grade_low
+
+		annotation SummarizationSetBy = Automatic
+
+	column grade_high
+		dataType: int64
+		formatString: 0
+		lineageTag: 1927c98e-413d-5557-928c-d55a51b6f5ca
+		summarizeBy: none
+		sourceColumn: grade_high
+
+		annotation SummarizationSetBy = Automatic
+
+	column principal_name
+		dataType: string
+		lineageTag: fad378c7-d269-522d-8c3c-0b0dd2a5abee
+		summarizeBy: none
+		sourceColumn: principal_name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition School = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "schools.csv"), [Delimiter = ",", Columns = 6, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"school_id", type text}, {"school_name", type text}, {"school_level", type text}, {"grade_low", Int64.Type}, {"grade_high", Int64.Type}, {"principal_name", type text}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

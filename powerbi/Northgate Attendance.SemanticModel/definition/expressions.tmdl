@@ -1,0 +1,5 @@
+/// Folder that holds the CSV files. Use the full path and end it with a slash or backslash.
+expression DataFolder = "C:\Northgate\data\" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+	lineageTag: 19ec53df-7ea5-5eac-ace7-9d7b91301c02
+
+	annotation PBI_ResultType = Text

@@ -1,0 +1,9 @@
+/// Teachers see students in their active teaching sections.
+role Teacher
+	modelPermission: read
+
+	tablePermission Teacher = [upn] = USERPRINCIPALNAME ()
+
+	tablePermission TeacherRoster = [is_active] = 1
+
+	annotation PBI_Id = d5314bff07f85694917618597b71e78d

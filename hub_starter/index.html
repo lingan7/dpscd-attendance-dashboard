@@ -1,0 +1,240 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>My students | The Hub</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            color: #282955;
+            background: #F8F8F9;
+            line-height: 1.5;
+        }
+
+        header {
+            background: #1851A4;
+            color: #FFFFFF;
+            padding: 16px 24px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        h1 {
+            margin-bottom: 4px;
+        }
+
+        h2 {
+            font-size: 21px;
+        }
+
+        .subtitle {
+            color: #505074;
+            margin-top: 0;
+        }
+
+        .viewing-as {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+        select {
+            font: inherit;
+            padding: 10px;
+            max-width: 100%;
+            color: #282955;
+            background: #FFFFFF;
+            border: 1px solid #505074;
+            border-radius: 4px;
+        }
+
+        :focus-visible {
+            outline: 3px solid #1851A4;
+            outline-offset: 3px;
+        }
+
+        .chart-panel {
+            background: #FFFFFF;
+            border: 1px solid #D0D0DA;
+            border-radius: 6px;
+            padding: 16px;
+            margin-bottom: 24px;
+            overflow-x: auto;
+        }
+
+        #chart svg {
+            display: block;
+            min-width: 36rem;
+        }
+
+        #count {
+            color: #505074;
+            font-weight: bold;
+        }
+
+        #empty {
+            padding: 16px;
+            background: #E8EEF6;
+            border-radius: 4px;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+            max-width: 100%;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #FFFFFF;
+        }
+
+        caption {
+            text-align: left;
+            font-weight: bold;
+            padding: 12px 0;
+        }
+
+        th, td {
+            padding: 10px 12px;
+            text-align: left;
+            border-bottom: 1px solid #D0D0DA;
+        }
+
+        thead th {
+            background: #E8EEF6;
+            font-weight: bold;
+        }
+
+        tbody th {
+            font-weight: normal;
+        }
+
+        tbody tr:nth-child(even) {
+            background: #F4F6FA;
+        }
+
+        #students th:nth-child(3),
+        #students th:nth-child(4),
+        #students th:nth-child(5),
+        #students td:nth-child(3),
+        #students td:nth-child(4),
+        #students td:nth-child(5) {
+            text-align: right;
+        }
+
+        summary {
+            cursor: pointer;
+            padding: 8px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>The Hub</header>
+
+    <main>
+
+        <h1>My students</h1>
+
+        <p class="subtitle">
+            Juniper Middle School |
+            Attendance, 2025–26 school year
+        </p>
+
+        <div class="viewing-as">
+
+            <label for="user-select">
+                Viewing as
+            </label>
+
+            <select id="user-select"></select>
+
+        </div>
+
+        <h2 id="chart-heading">
+            Attendance rate by month
+        </h2>
+
+        <div id="chart"
+             class="chart-panel"
+             role="region"
+             aria-labelledby="chart-heading"
+             tabindex="0">
+        </div>
+
+        <h2 id="table-heading">
+            Student attendance
+        </h2>
+
+        <p id="count"
+           role="status"
+           aria-live="polite">
+        </p>
+
+        <p id="empty" hidden>
+            No students are available for this user.
+        </p>
+
+        <div class="table-wrapper"
+             role="region"
+             aria-labelledby="table-heading"
+             tabindex="0">
+
+            <table id="students">
+
+                <caption>
+                    Attendance records for permitted students
+                </caption>
+
+                <thead>
+                    <tr>
+                        <th scope="col">Student</th>
+                        <th scope="col">Grade</th>
+                        <th scope="col">Days enrolled</th>
+                        <th scope="col">Days present</th>
+                        <th scope="col">Attendance</th>
+                        <th scope="col">Chronically absent</th>
+                    </tr>
+                </thead>
+
+                <tbody id="student-rows"></tbody>
+
+            </table>
+
+        </div>
+
+    </main>
+
+    <script src="data.js"></script>
+    <script src="users.js"></script>
+    <script src="chart.js"></script>
+    <script src="access.js"></script>
+    <script src="app.js"></script>
+
+</body>
+</html>

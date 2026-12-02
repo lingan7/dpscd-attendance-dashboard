@@ -1,0 +1,118 @@
+/// One row per enrollment per month: days enrolled and days present.
+table Attendance
+	lineageTag: 33108de6-579f-5a29-b9a3-1da69544fcf6
+
+	/// Total days enrolled.
+	measure 'Days Enrolled' = SUM ( Attendance[days_enrolled] )
+		formatString: #,0
+		lineageTag: b137e566-447a-5354-9296-e76bad0f8fb7
+
+	/// Total days present.
+	measure 'Days Present' = SUM ( Attendance[days_present] )
+		formatString: #,0
+		lineageTag: e3ab09f2-8448-505b-a7bd-17081f214ab6
+
+	/// Share of enrolled days that students attended. Northgate definition: total days present divided by total days enrolled.
+	measure 'Attendance Rate' = DIVIDE ( [Days Present], [Days Enrolled] )
+		formatString: 0.0%
+		lineageTag: 03642463-0a5e-585e-98e5-ffafadb2196f
+
+	/// Students who missed 10% or more of the days they were enrolled.
+	measure 'Chronically Absent Students' =
+			COALESCE (
+			    COUNTROWS (
+			        FILTER (
+			            VALUES ( Student[student_id] ),
+			            [Days Enrolled] > 0 &&
+			            [Attendance Rate] <= 0.90
+			        )
+			    ),
+			    0
+			)
+		formatString: #,0
+		lineageTag: 6a9b9516-a9fd-5bb0-92c5-d0c4e06812e8
+
+
+	/// Share of students who are chronically absent.
+	measure 'Chronic Absence Rate' = DIVIDE ( [Chronically Absent Students], [Students] )
+		formatString: 0.0%
+		lineageTag: 36a6804f-3709-586e-8e75-d6d7da9e2b1a
+
+	/// The metric chosen in the Metric slicer. Defaults to attendance rate.
+	measure 'Selected Metric' =
+			SWITCH (
+			    SELECTEDVALUE ( 'Metric Selector'[Metric], "Attendance rate" ),
+			    "Attendance rate", [Attendance Rate],
+			    "Chronic absence rate", [Chronic Absence Rate]
+			)
+		formatString: 0.0%
+		lineageTag: 9a3cd9d8-f3be-5f2f-90fe-49b7bc027b90
+
+	column enrollment_id
+		dataType: string
+		isHidden
+		lineageTag: 2878380d-c700-544e-b45c-6bb1a8dd7e72
+		summarizeBy: none
+		sourceColumn: enrollment_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column student_id
+		dataType: string
+		isHidden
+		lineageTag: 2cf90099-ed45-5bf0-9834-d01e8df5fb74
+		summarizeBy: none
+		sourceColumn: student_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column school_id
+		dataType: string
+		isHidden
+		lineageTag: 03b70f10-0403-5309-a4da-3e63e5782d77
+		summarizeBy: none
+		sourceColumn: school_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_start
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 995f1048-83e9-5068-b6eb-7902a1b3675c
+		summarizeBy: none
+		sourceColumn: month_start
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column days_enrolled
+		dataType: int64
+		formatString: 0
+		lineageTag: 5b182642-0a4a-5570-9931-824974ab9ee4
+		summarizeBy: sum
+		sourceColumn: days_enrolled
+
+		annotation SummarizationSetBy = Automatic
+
+	column days_present
+		dataType: int64
+		formatString: 0
+		lineageTag: b2a8bff8-8c28-59a6-bab1-29397981a49e
+		summarizeBy: sum
+		sourceColumn: days_present
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Attendance = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "attendance_monthly.csv"), [Delimiter = ",", Columns = 6, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Blanks = Table.ReplaceValue(Promoted, "", null, Replacer.ReplaceValue, {"month_start"}),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"enrollment_id", type text}, {"student_id", type text}, {"school_id", type text}, {"month_start", type date}, {"days_enrolled", Int64.Type}, {"days_present", Int64.Type}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

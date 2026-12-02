@@ -1,0 +1,65 @@
+/// One row per class section, 2025-26.
+table Section
+	lineageTag: 9d7947e8-678e-57dd-9fae-f306b32b2e5e
+
+	column section_id
+		dataType: string
+		isKey
+		lineageTag: d4cbf0ac-efea-5435-8343-d899273fa57c
+		summarizeBy: none
+		sourceColumn: section_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column school_id
+		dataType: string
+		lineageTag: 8ecb7ffd-0237-50c1-80ac-65dd0eafbf42
+		summarizeBy: none
+		sourceColumn: school_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column course_code
+		dataType: string
+		lineageTag: 82191c82-a0af-526b-8a36-8da2b5653896
+		summarizeBy: none
+		sourceColumn: course_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column course_name
+		dataType: string
+		lineageTag: ced297fa-a177-5ab2-98dd-a7203003bae6
+		summarizeBy: none
+		sourceColumn: course_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column grade
+		dataType: string
+		lineageTag: d39f999c-b922-58aa-9cb5-052c8d79e479
+		summarizeBy: none
+		sourceColumn: grade
+
+		annotation SummarizationSetBy = Automatic
+
+	column period
+		dataType: int64
+		formatString: 0
+		lineageTag: f0ef780b-827c-57e6-913f-4bfb5a296918
+		summarizeBy: none
+		sourceColumn: period
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Section = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "sections.csv"), [Delimiter = ",", Columns = 6, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"section_id", type text}, {"school_id", type text}, {"course_code", type text}, {"course_name", type text}, {"grade", type text}, {"period", Int64.Type}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

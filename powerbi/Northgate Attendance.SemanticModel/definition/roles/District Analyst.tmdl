@@ -1,0 +1,5 @@
+/// Analysts in the central data office see every school.
+role 'District Analyst'
+	modelPermission: read
+
+	annotation PBI_Id = 3745d14db436575fb6641abb866983b0

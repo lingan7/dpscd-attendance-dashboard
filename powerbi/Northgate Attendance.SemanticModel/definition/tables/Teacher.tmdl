@@ -1,0 +1,56 @@
+/// One row per teacher. upn is the teacher's sign-in name.
+table Teacher
+	lineageTag: 7e096cf9-d272-5c44-8370-0853574c94d2
+
+	column teacher_id
+		dataType: string
+		isKey
+		lineageTag: af37d1a7-4eeb-57b3-b17a-97ced069c4f3
+		summarizeBy: none
+		sourceColumn: teacher_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column first_name
+		dataType: string
+		lineageTag: 614c94b1-d423-5b57-805c-12b575fb2c53
+		summarizeBy: none
+		sourceColumn: first_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column last_name
+		dataType: string
+		lineageTag: 1dea668c-239f-5dd9-91c7-88c7e6e97520
+		summarizeBy: none
+		sourceColumn: last_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column upn
+		dataType: string
+		lineageTag: 40e30f4d-6a79-5672-b06f-83e8e57f817f
+		summarizeBy: none
+		sourceColumn: upn
+
+		annotation SummarizationSetBy = Automatic
+
+	column home_school_id
+		dataType: string
+		lineageTag: 8b1f297e-5fbd-5d1a-8f8f-0538ae2034d4
+		summarizeBy: none
+		sourceColumn: home_school_id
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Teacher = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "teachers.csv"), [Delimiter = ",", Columns = 5, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"teacher_id", type text}, {"first_name", type text}, {"last_name", type text}, {"upn", type text}, {"home_school_id", type text}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

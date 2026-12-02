@@ -1,0 +1,42 @@
+/// Which students are in which sections. One row per section and enrollment.
+table Roster
+	lineageTag: 06c99777-74e5-5f08-9d7e-f17f677d5396
+
+	column section_id
+		dataType: string
+		isHidden
+		lineageTag: 707b181d-2e30-5bd7-8494-9467e84a54ca
+		summarizeBy: none
+		sourceColumn: section_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column enrollment_id
+		dataType: string
+		isHidden
+		lineageTag: c54b8be3-9daf-5e3e-9e41-4c0cc151c907
+		summarizeBy: none
+		sourceColumn: enrollment_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column student_id
+		dataType: string
+		isHidden
+		lineageTag: f066b1ce-2950-5ba3-9bba-18a88628863a
+		summarizeBy: none
+		sourceColumn: student_id
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Roster = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "roster.csv"), [Delimiter = ",", Columns = 3, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"section_id", type text}, {"enrollment_id", type text}, {"student_id", type text}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

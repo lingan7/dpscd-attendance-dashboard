@@ -1,0 +1,65 @@
+/// Which teacher teaches which section, with dates. is_active is 1 when the teacher still teaches the section on June 10, 2026.
+table TeacherRoster
+	lineageTag: 6b786174-3a73-5846-80b4-edafaf5efe4a
+
+	column section_id
+		dataType: string
+		isHidden
+		lineageTag: 093c4fcf-bf45-5ed7-9ece-b994b5ec4c8e
+		summarizeBy: none
+		sourceColumn: section_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column teacher_id
+		dataType: string
+		isHidden
+		lineageTag: 18340350-49a6-549c-8eab-f3114c85f600
+		summarizeBy: none
+		sourceColumn: teacher_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column start_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 97d46e12-0f2d-57ff-b4d0-93a4e8195eb7
+		summarizeBy: none
+		sourceColumn: start_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column end_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 02793396-192e-582e-a242-5b30cb473d3f
+		summarizeBy: none
+		sourceColumn: end_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_active
+		dataType: int64
+		formatString: 0
+		lineageTag: 3e6ecb38-55d9-5cfb-8601-5d52f1bbf982
+		summarizeBy: none
+		sourceColumn: is_active
+
+		annotation SummarizationSetBy = Automatic
+
+	partition TeacherRoster = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "teacher_roster.csv"), [Delimiter = ",", Columns = 5, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Blanks = Table.ReplaceValue(Promoted, "", null, Replacer.ReplaceValue, {"start_date", "end_date"}),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"section_id", type text}, {"teacher_id", type text}, {"start_date", type date}, {"end_date", type date}, {"is_active", Int64.Type}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

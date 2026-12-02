@@ -1,0 +1,72 @@
+/// School-year months, September 2025 through June 2026.
+table Month
+	lineageTag: 4c28f8ea-d290-51a6-a46f-211b8b949c88
+
+	column month_start
+		dataType: dateTime
+		isKey
+		formatString: yyyy-mm-dd
+		lineageTag: 43aed12a-241f-5b24-90c1-21e5a3ecaefd
+		summarizeBy: none
+		sourceColumn: month_start
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_name
+		dataType: string
+		lineageTag: b1e8d119-8d9e-5b62-8297-9fe26357e15e
+		summarizeBy: none
+		sourceColumn: month_name
+		sortByColumn: month_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_short
+		dataType: string
+		lineageTag: 283c6418-1cc9-55f7-87c4-32eb81e3f46a
+		summarizeBy: none
+		sourceColumn: month_short
+		sortByColumn: month_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column school_year
+		dataType: string
+		lineageTag: efaf750d-d906-57a0-91b7-4a8fec1e4bd0
+		summarizeBy: none
+		sourceColumn: school_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_order
+		dataType: int64
+		formatString: 0
+		lineageTag: 236dfb63-66f3-5ff7-b03f-e18403175553
+		summarizeBy: none
+		sourceColumn: month_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column instructional_days
+		dataType: int64
+		formatString: 0
+		lineageTag: 1fe5eb7c-562d-5dba-8b74-4d9ba220c2ca
+		summarizeBy: none
+		sourceColumn: instructional_days
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Month = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "months.csv"), [Delimiter = ",", Columns = 6, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Blanks = Table.ReplaceValue(Promoted, "", null, Replacer.ReplaceValue, {"month_start"}),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"month_start", type date}, {"month_name", type text}, {"month_short", type text}, {"school_year", type text}, {"month_order", Int64.Type}, {"instructional_days", Int64.Type}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
